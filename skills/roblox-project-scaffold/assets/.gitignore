@@ -1,0 +1,21 @@
+# Place files (the place lives in Roblox; Rojo syncs code into it)
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Generated
+sourcemap.json
+/Packages/
+/ServerPackages/
+/.luau-types/
+/.rojo/
+*.log
+
+# Secrets: never commit API keys or Open Cloud keys
+.env
+.env.*
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db

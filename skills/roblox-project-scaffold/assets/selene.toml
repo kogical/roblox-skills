@@ -1,0 +1,9 @@
+std = "roblox"
+exclude = ["src/**/Net/Generated/**"]
+
+[lints]
+mixed_table = "allow"
+shadowing = "warn"
+unused_variable = "deny"
+global_usage = "deny"
+deprecated = "deny"

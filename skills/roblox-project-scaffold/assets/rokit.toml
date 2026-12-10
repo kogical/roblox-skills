@@ -1,0 +1,12 @@
+# Toolchain, managed by Rokit (https://github.com/rojo-rbx/rokit).
+# These versions are known to work together. To upgrade, run `rokit update`,
+# then ./scripts/check.sh.
+
+[tools]
+rojo = "rojo-rbx/rojo@7.7.1"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.70.1"
+wally = "UpliftGames/wally@0.3.2"
+wally-package-types = "JohnnyMorganz/wally-package-types@1.7.0"
+stylua = "JohnnyMorganz/stylua@2.6.0"
+selene = "Kampfkarren/selene@0.32.0"
+blink = "1Axen/blink@0.18.9"

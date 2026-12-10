@@ -1,0 +1,42 @@
+-- Example: a Blink schema for discrete events, kept at net/Example.blink.
+-- Generated code goes to Net/Generated/ folders that linting and formatting skip.
+-- Entities are referenced by compact u16 IDs, so packets stay small and still
+-- work when the instance is streamed out on the client.
+
+option Casing = Camel
+option ClientOutput = "../src/client/Net/Generated/ClientNet.luau"
+option ServerOutput = "../src/server/Net/Generated/ServerNet.luau"
+option TypesOutput = "../src/shared/Net/Generated/NetTypes.luau"
+
+struct PlayerState {
+    coins: u32,
+    roundsPlayed: u16,
+    tutorialFlags: u32,
+}
+
+event PlayerStateLoaded {
+    From: Server,
+    Type: Reliable,
+    Call: SingleSync,
+    Data: PlayerState,
+}
+
+event CoinsChanged {
+    From: Server,
+    Type: Reliable,
+    Call: SingleSync,
+    Data: u32,
+}
+
+event PingEntity {
+    From: Client,
+    Type: Reliable,
+    Call: SingleSync,
+    Data: (entityId: u16, worldPosition: vector),
+}
+
+event CastVote {
+    From: Client,
+    Type: Reliable,
+    Call: SingleSync,
+}
