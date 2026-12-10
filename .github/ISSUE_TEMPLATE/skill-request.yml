@@ -1,0 +1,24 @@
+name: Skill request or gap
+description: Your agent keeps getting something wrong that no skill covers yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: gap
+    attributes:
+      label: What the agent gets wrong
+      description: The prompt you gave, and what the agent did instead of what you wanted.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change
+      description: A new skill, or a section added to an existing one. Say which.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Docs or announcements that describe the right approach.
+      placeholder: https://create.roblox.com/docs/...

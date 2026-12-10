@@ -1,0 +1,57 @@
+name: Wrong or outdated guidance
+description: A skill taught your agent something incorrect, deprecated or broken.
+title: "[skill-name]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Roblox changes fast, so these reports are the most useful kind. A link to the current Creator Hub docs makes them quick to fix.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: Pick every skill involved.
+      multiple: true
+      options:
+        - roblox-audio
+        - roblox-blink
+        - roblox-character-controller
+        - roblox-development
+        - roblox-fusion-ui
+        - roblox-input
+        - roblox-modern-luau
+        - roblox-project-scaffold
+        - roblox-replication
+        - roblox-rojo
+        - roblox-server-authority
+        - roblox-ui-guidelines
+        - roblox-ui-iteration
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Quote the line from the SKILL.md or reference file if you can, or paste the code your agent wrote.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What's correct
+      description: The behavior or API that should be used instead.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Creator Hub docs, DevForum announcement or release notes that confirm it.
+      placeholder: https://create.roblox.com/docs/...
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code with Opus 5.5, Codex, Cursor...

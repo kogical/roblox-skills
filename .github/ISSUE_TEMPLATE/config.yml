@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Roblox Creator Hub docs
+    url: https://create.roblox.com/docs
+    about: Check the current engine docs before reporting an API change.
