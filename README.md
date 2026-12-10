@@ -127,13 +127,7 @@ The `.luau` files in each skill's `references/` folder type-check under `luau-ls
 
 ## Contributing
 
-Issues and pull requests are welcome. Roblox APIs change quickly, so corrections that link to the current Creator Hub docs are the most useful kind. When you edit a skill:
-
-- Keep each `SKILL.md` under 500 lines.
-- Keep the frontmatter `name` equal to the folder name.
-- Write descriptions that say what the skill covers and when to use it.
-
-Logos, banners and colors live in [`docs/branding`](docs/branding).
+Issues and pull requests are welcome. Roblox APIs change quickly, so corrections that link to the current Creator Hub docs are the most useful kind. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report problems, the rules for editing skills, and how to check example code.
 
 ## License
 

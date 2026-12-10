@@ -8,6 +8,8 @@
 
 ## Checklist
 
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for details.
+
 - [ ] Engine claims link to the current Creator Hub docs
 - [ ] Each touched `SKILL.md` is under 500 lines
 - [ ] Frontmatter `name` matches the folder name
