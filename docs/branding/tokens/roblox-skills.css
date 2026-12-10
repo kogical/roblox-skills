@@ -1,0 +1,21 @@
+/* Roblox Skills brand tokens. oklab is canonical, hex is the sRGB equivalent. */
+:root {
+  --rs-soot: oklab(0.1684 0.0059 0.0040);           /* #120e0d  background, icon field */
+  --rs-char: oklab(0.2124 0.0097 0.0071);           /* #1e1715  baseplate, raised panels */
+  --rs-ash: oklab(0.3105 0.0162 0.0126);            /* #3a2d29  drafting-grid dots, plate studs, hairlines */
+  --rs-cream: oklab(0.9469 0.0049 0.0140);          /* #f4ece3  wordmark on dark */
+  --rs-ink-soft: oklab(0.7505 0.0118 0.0169);       /* #b9aba2  links and meta text on dark */
+  --rs-brick: oklab(0.6355 0.1585 0.0961);          /* #e5533d  brick left face */
+  --rs-brick-light: oklab(0.7345 0.1371 0.0908);    /* #ff7d61  brick top face */
+  --rs-brick-dark: oklab(0.4963 0.1299 0.0840);     /* #a8351f  brick right face, stud sides */
+  --rs-brick-deep: oklab(0.3304 0.0837 0.0522);     /* #5e1c11  stud bore */
+  --rs-stud: oklab(0.7848 0.1039 0.0735);           /* #ff9a80  cog stud top, front-edge highlight */
+  --rs-coral: oklab(0.8179 0.0856 0.0592);          /* #ffab96  mono taglines */
+  --rs-spark: oklab(0.8537 0.0161 0.1564);          /* #ffc53d  the agent: sparks, ghost slot, drop guides */
+  --rs-spark-light: oklab(0.9320 -0.0013 0.0896);   /* #ffe7a3  spark core */
+  --rs-spark-deep: oklab(0.7307 0.0478 0.1488);     /* #e39500  spark on light backgrounds */
+
+  --font-display: 'Fraunces', Georgia, serif; /* 600, opsz 72 */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

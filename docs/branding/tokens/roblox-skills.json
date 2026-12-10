@@ -1,0 +1,99 @@
+{
+  "color": {
+    "soot": {
+      "oklab": "oklab(0.1684 0.0059 0.0040)",
+      "hex": "#120e0d",
+      "role": "background, icon field"
+    },
+    "char": {
+      "oklab": "oklab(0.2124 0.0097 0.0071)",
+      "hex": "#1e1715",
+      "role": "baseplate, raised panels"
+    },
+    "ash": {
+      "oklab": "oklab(0.3105 0.0162 0.0126)",
+      "hex": "#3a2d29",
+      "role": "drafting-grid dots, plate studs, hairlines"
+    },
+    "cream": {
+      "oklab": "oklab(0.9469 0.0049 0.0140)",
+      "hex": "#f4ece3",
+      "role": "wordmark on dark"
+    },
+    "ink-soft": {
+      "oklab": "oklab(0.7505 0.0118 0.0169)",
+      "hex": "#b9aba2",
+      "role": "links and meta text on dark"
+    },
+    "brick": {
+      "oklab": "oklab(0.6355 0.1585 0.0961)",
+      "hex": "#e5533d",
+      "role": "brick left face"
+    },
+    "brick-light": {
+      "oklab": "oklab(0.7345 0.1371 0.0908)",
+      "hex": "#ff7d61",
+      "role": "brick top face"
+    },
+    "brick-dark": {
+      "oklab": "oklab(0.4963 0.1299 0.0840)",
+      "hex": "#a8351f",
+      "role": "brick right face, stud sides"
+    },
+    "brick-deep": {
+      "oklab": "oklab(0.3304 0.0837 0.0522)",
+      "hex": "#5e1c11",
+      "role": "stud bore"
+    },
+    "stud": {
+      "oklab": "oklab(0.7848 0.1039 0.0735)",
+      "hex": "#ff9a80",
+      "role": "cog stud top, front-edge highlight"
+    },
+    "coral": {
+      "oklab": "oklab(0.8179 0.0856 0.0592)",
+      "hex": "#ffab96",
+      "role": "mono taglines"
+    },
+    "spark": {
+      "oklab": "oklab(0.8537 0.0161 0.1564)",
+      "hex": "#ffc53d",
+      "role": "the agent: sparks, ghost slot, drop guides"
+    },
+    "spark-light": {
+      "oklab": "oklab(0.9320 -0.0013 0.0896)",
+      "hex": "#ffe7a3",
+      "role": "spark core"
+    },
+    "spark-deep": {
+      "oklab": "oklab(0.7307 0.0478 0.1488)",
+      "hex": "#e39500",
+      "role": "spark on light backgrounds"
+    }
+  },
+  "font": {
+    "display": {
+      "family": "Fraunces",
+      "weight": 600,
+      "axes": {
+        "opsz": 72,
+        "SOFT": 0,
+        "WONK": 0
+      }
+    },
+    "sans": {
+      "family": "IBM Plex Sans",
+      "weight": [
+        400,
+        500
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": [
+        400,
+        500
+      ]
+    }
+  }
+}
