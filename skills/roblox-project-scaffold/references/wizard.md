@@ -30,7 +30,7 @@ Tailor the recommendation to the game (see the table in `roblox-server-authority
 
 - Competitive, PvP or fast action: "I recommend turning it on."
 - Casual (obby, tycoon, hangout, story): "It's optional for this kind of game. It still blocks movement cheats, but gives older kits more chances to break."
-- **Default if the user doesn't know: on.**
+- **Default if the user doesn't know:** on for competitive, PvP or fast action games starting from scratch; off for casual games and whenever they bring Toolbox kits or older scripts. It also turns on `StreamingEnabled`, which breaks kits that expect the whole map on the client, and it can be switched on later once those are fixed.
 - If they bring a lot of older code or kits, mention once that those may need fixing, then follow their choice.
 - Record the choice in `docs/architecture.md`. The user sets it in Studio later (SKILL.md step 7).
 

@@ -1,9 +1,11 @@
 --!strict
 -- Example: a client audio module that builds its graph at runtime.
--- One AudioFader per category acts as a volume bus; sounds are pooled per name.
+-- One AudioFader per category acts as a volume bus for both 2D and 3D sounds;
+-- 2D sounds are pooled per name.
 -- Adapt names, categories and pool sizes to the game.
 
 const SoundService = game:GetService("SoundService")
+const Workspace = game:GetService("Workspace")
 
 export type Category = "Music" | "Effects" | "Interface"
 
@@ -63,6 +65,16 @@ const function getBus(category: Category): AudioFader
 	fader.Name = category
 	fader.Parent = audioRoot
 	wire(fader, output, fader)
+
+	-- 3D sounds reach the bus through a listener on the camera that only hears
+	-- emitters in this category's interaction group. The default listener has no
+	-- group, so it doesn't hear them too.
+	const listener = Instance.new("AudioListener")
+	listener.Name = `{category}Listener`
+	listener.AudioInteractionGroup = category
+	listener.Parent = Workspace.CurrentCamera
+	wire(listener, fader, listener)
+
 	buses[category] = fader
 	return fader
 end
@@ -114,23 +126,33 @@ function AudioGraph.play(name: string)
 	player:Play()
 end
 
--- 3D: plays from a part or attachment, heard through the listener that
--- SoundService.DefaultListenerLocation creates. Each source keeps one emitter and
--- one player per sound name, created on first use and reused afterwards.
+-- 3D: plays from a part or attachment through the category bus, so
+-- setCategoryVolume applies to it. Each source keeps one emitter and one player
+-- per sound name, created on first use and reused afterwards.
 function AudioGraph.playAt(name: string, source: BasePart | Attachment)
 	const config = SOUNDS[name]
 	assert(config, `Unknown sound "{name}"`)
-	local player = source:FindFirstChild(`{name}Player`, true) :: AudioPlayer?
+	getBus(config.category)
+
+	-- Direct children only: a recursive search could pick up another source's player.
+	local emitter = source:FindFirstChild(`{name}Emitter`) :: AudioEmitter?
+	if not emitter then
+		const newEmitter = Instance.new("AudioEmitter")
+		newEmitter.Name = `{name}Emitter`
+		newEmitter.AudioInteractionGroup = config.category
+		newEmitter.Parent = source
+		emitter = newEmitter
+	end
+	const audioEmitter = emitter :: AudioEmitter
+
+	local player = audioEmitter:FindFirstChild(`{name}Player`) :: AudioPlayer?
 	if not player then
-		const emitter = Instance.new("AudioEmitter")
-		emitter.Name = `{name}Emitter`
-		emitter.Parent = source
 		const newPlayer = Instance.new("AudioPlayer")
 		newPlayer.Name = `{name}Player`
 		newPlayer.Asset = config.asset
 		newPlayer.Volume = config.volume
-		newPlayer.Parent = emitter
-		wire(newPlayer, emitter, newPlayer)
+		newPlayer.Parent = audioEmitter
+		wire(newPlayer, audioEmitter, newPlayer)
 		player = newPlayer
 	end
 	const audioPlayer = player :: AudioPlayer

@@ -54,7 +54,7 @@ Keep the data in code too: one config module mapping names to asset IDs and defa
 | Instead of | Do |
 | :--- | :--- |
 | A `Sound` inside a part | An `AudioPlayer` wired to an `AudioEmitter` on that part |
-| `SoundGroup`s for music, effects and UI volume | One `AudioFader` per category, wired to the output; volume sliders set its `Volume` |
+| `SoundGroup`s for music, effects and UI volume | One `AudioFader` per category, wired to the output; volume sliders set its `Volume`. 3D sounds reach it through a per-category `AudioListener` whose `AudioInteractionGroup` matches their emitters'. |
 | `SoundEffect` children (`ReverbSoundEffect`, `EqualizerSoundEffect`) | Effect instances wired in a chain. Order matters, and one effect can process many players. |
 | `RollOffMinDistance` / `RollOffMaxDistance` | `AudioEmitter.DistanceAttenuationMode` with `DistanceAttenuationBounds`, or a custom curve with `SetDistanceAttenuation` |
 | A duplicate `Sound` per speaker (a PA system, a radio in every car) | One `AudioPlayer` wired to many emitters |

@@ -8,12 +8,16 @@ cd "$ROOT_DIR"
 
 # Roblox type definitions matching the luau-lsp version pinned in rokit.toml.
 LUAU_LSP_VERSION="$(sed -n 's/^luau-lsp = ".*@\(.*\)"/\1/p' rokit.toml)"
-GLOBAL_TYPES_PATH=".luau-types/globalTypes-${LUAU_LSP_VERSION:-main}.d.luau"
+if [[ -z "$LUAU_LSP_VERSION" ]]; then
+	echo "Couldn't read the luau-lsp version from rokit.toml (expected a line like: luau-lsp = \"JohnnyMorganz/luau-lsp@1.2.3\")."
+	exit 1
+fi
+GLOBAL_TYPES_PATH=".luau-types/globalTypes-${LUAU_LSP_VERSION}.d.luau"
 
 if [[ ! -f "$GLOBAL_TYPES_PATH" ]]; then
-	echo "==> Downloading Roblox type definitions (luau-lsp ${LUAU_LSP_VERSION:-main})"
+	echo "==> Downloading Roblox type definitions (luau-lsp ${LUAU_LSP_VERSION})"
 	mkdir -p .luau-types
-	curl -fsSL "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/${LUAU_LSP_VERSION:-main}/scripts/globalTypes.d.luau" -o "$GLOBAL_TYPES_PATH"
+	curl -fsSL "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/${LUAU_LSP_VERSION}/scripts/globalTypes.d.luau" -o "$GLOBAL_TYPES_PATH"
 fi
 
 if [[ ! -d Packages ]]; then

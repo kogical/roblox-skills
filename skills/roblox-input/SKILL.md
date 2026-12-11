@@ -56,7 +56,7 @@ Contexts are instances, usually in a folder in `ReplicatedStorage`, so they can 
 | Instead of | Do |
 | :--- | :--- |
 | Using `StateChanged` for a held thumbstick | `StateChanged` fires only when the value changes. For continuous analog input, read `GetState()` each frame and scale by delta time. |
-| `InputAction:Fire()` to simulate input | It's deprecated. Call your own handler function directly. |
+| `InputAction:Fire()` to simulate input | It's deprecated. Add an `InputBinding` with `Type = Scriptable` and call `InputBinding:Fire(state)`; scriptable bindings ignore hardware input. |
 | Sprint, crouch or dash as input scripts that change `Humanoid` properties, in a game using the Character Controller Library | CCL abilities with an action slot, which binds their input through IAS (see `roblox-character-controller`) |
 | One giant context for everything | One context per game state (gameplay, menu, vehicle, spectating), switched on and off as the state changes |
 | Rebinding by editing `KeyCode`s scattered across scripts | Change the binding instance; handlers and `InputActionLabel` follow automatically |
